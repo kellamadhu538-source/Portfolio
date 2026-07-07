@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            margin: 0px;
+            font-family: sans-serif;
+        }
+
+        nav {
+            background-color: black;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 3%;
+        }
+
+        .Role {
+            display: flex;
+            align-items: center;
+            line-height: 0.3
+        }
+
+        .Role img {
+            width: 60px;
+            height: 60px;
+            margin: 10px;
+        }
+
+        .nav-links {
+            width: 50%;
+            display: flex;
+            justify-content: space-evenly;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        .projects-container {
+            background-color: rgba(0, 0, 0, 0.892);
+            color: white;
+            padding: 20px;
+        }
+
+        .projects-container h1 {
+            text-align: center;
+            color: white;
+        }
+
+        .cards-group {
+            display: flex;
+            justify-content: space-evenly;
+        }
+
+        .card {
+            width: 30%;
+            border: 1px solid rgb(245, 243, 243);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .card img {
+            width: 100%;
+        }
+
+        .card p {
+            color: rgb(194, 193, 193);
+        }
+
+        .card button {
+            background-color: inherit;
+            padding: 20px;
+            width: 40%;
+            border-radius: 5px;
+            border: 1px solid white;
+        }
+
+        .card button>a {
+            color: #488e32;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        .about-container {
+            display: flex;
+            justify-content: space-between;
+            padding: 4%;
+            background-color: rgba(0, 0, 0, 0.820);
+            color: white;
+            line-height: 0.4;
+        }
+
+        .about-title {
+            font-size: 3rem;
+        }
+
+        .about-description {
+            font-size: 1.5rem;
+        }
+
+        .about-hobby {
+
+            font-size: 1rem;
+            line-height: 0.6;
+            color: grey;
+            margin-bottom: 10%;
+        }
+
+        .project-link,
+        .download-cv-link {
+            background-color: #488e32;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            padding: 15px;
+        }
+
+        .download-cv-link {
+            background-color: inherit !important;
+            border: 1px solid white;
+            margin-left: 15px;
+        }
+
+        .education-container {
+            background-color: black;
+            color: white;
+            padding: 20px 5%;
+            text-align: center;
+        }
+
+        .education-container table {
+            width: 100%;
+        }
+
+        .education-container .table-head {
+            background-color: green;
+        }
+
+        .education-container table,
+        .education-container tr,
+        .education-container th,
+        .education-container td {
+            border: 1px solid rgba(255, 255, 255, 0.77);
+            border-collapse: collapse;
+            padding: 15px;
+        }
+
+        .acheivement-contact-parent {
+            background-color: rgba(0, 0, 0);
+            padding: 20px 5%;
+            color: rgba(255, 255, 255, 0.671);
+            display: flex;
+            justify-content: space-around;
+
+        }
+
+        .achievement-contact-parent div {
+
+            width: 50%;
+            line-height: 1.52;
+
+        }
+
+        .acheivement-contact-parent i {
+            color: green;
+        }
+
+        .acheivement-contact-parent ul,
+        .acheivement-contact-parent h1 {
+            margin: 0px;
+        }
+
+        .acheivement-contact-parent li,
+        .contact-container p {
+            font-size: 1.3rem;
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        .contact-container a {
+            color: rgba(255, 255, 255, 0.655);
+            text-decoration: none;
+        }
+
+        .declaration-container {
+            background-color: black;
+            padding: 20px 5%;
+            color: white;
+            line-height: 1.5;
+        }
+
+        .content-block {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid rgba(255, 255, 255, 0.77);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .name-line {
+            position: relative;
+            text-align: center;
+
+        }
+
+        .name-line::after {
+            content: "";
+            position: absolute;
+            left: 8px;
+            top: -10px;
+            width: 90px;
+            height: 2px;
+            background-color: #488e32;
+        }
+        @media (max-width:430px) {
+            nav{
+                flex-wrap:wrap;
+            }
+            .nav-links{
+                flex-wrap: wrap;
+                justify-content: flex-start;
+
+            }
+            .about-container{
+                flex-direction: column;
+                line-height: 3;
+
+            }
+            .about-title{
+                font-size: 2rem;
+            }
+            
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="Role">
+            <img src="./logo.png" alt="Logo" />
+            <div>
+                <h1>Kella Madhu</h1>
+                <p>Full Stack Developer | Trainee</p>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="" target="_blank">AboutMe</a>
+            <a href="" target="_blank">Acheivements</a>
+            <a href="" target="_blank">Education</a>
+            <a href="" target="_blank">Projects</a>
+            <a href="" target="_blank">Contact</a>
+        </div>
+    </nav>
+
+    <div class="about-container">
+        <div class="about">
+            <h1 class="about-title">Hi, I'm <span style="color : #488e32">Kella Madhu</span></h1>
+            <p class="about-description">I build simple and clean websites</p>
+            <p class="about-hobby">I am a web dev student who loves turning <br /> <br />ideas into real world web
+                pages.</p>
+            <div>
+                <a href="" class="project-link">View Projects</a>
+                <a href="" class="download-cv-link"><i class="fa-solid fa-download"></i>Download CV</a>
+            </div>
+        </div>
+        <img src="passphoto.jpeg" alt="user-image" width="20%" />
+    </div>
+
+    <div class="acheivement-contact-parent">
+        <div class="acheivement-container">
+            <h1>Acheivements</h1>
+            <ul>
+                <li><i class="fa-brands fa-html5"></i>HTML</li>
+                <li><i class="fa-brands fa-css"></i>CSS</li>
+                <li><i class="fa-brands fa-js"></i>JS</li>
+                <li><i class="fa-brands fa-react"></i>React</li>
+            </ul>
+        </div>
+
+        <div class="contact-container">
+            <h1>Contact</h1>
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                Email: <a href="mailto:kellamadhu2022@gmail.com">kellamadhu2022@gmail.com</a>
+            </p>
+            <p>
+                <i class="fa-brands fa-github"></i>
+                GitHub: <a href="http://www.github.com">http://www.github.com</a>
+            </p>
+            <p>
+                <i class="fa-solid fa-globe"></i>
+                Website: <a href="http://www.example.com">http://www.example.com</a>
+            </p>
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                Location: Vijayawada, India
+            </p>
+        </div>
+
+    </div>
+
+
+
+    <div class="education-container">
+        <h1>Education</h1>
+        <table>
+            <tr class="table-head">
+                <th>Qualification</th>
+                <th>Institution</th>
+                <th>Year</th>
+                <th>Location</th>
+            </tr>
+            <tr>
+                <td>MCA</td>
+                <td>vkrmu</td>
+                <td>2026</td>
+                <td>Nellore</td>
+            </tr>
+            <tr>
+                <td>Intermediate</td>
+                <td>Sri Srinivasa Graviity</td>
+                <td>2022</td>
+                <td>Vijayawada</td>
+            </tr>
+            <tr>
+                <td>SSC</td>
+                <td>Bhashyam</td>
+                <td>2020</td>
+                <td>Vijayawada</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="projects-container">
+        <h1>My Projects</h1>
+        <div class="cards-group">
+            <div class="card">
+                <img src="https://vaultinum.com/wp-content/uploads/2025/06/Blog-image-30.webp" alt="portfolio-image">
+                <h2>1. Project Name</h2>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, voluptatum.</p>
+                <button><a href="">view Project</a></button>
+            </div>
+            <div class="card">
+                <img src="https://vaultinum.com/wp-content/uploads/2025/06/Blog-image-30.webp" alt="portfolio-image">
+                <h2>2. Project Name</h2>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, voluptatum.</p>
+                <button><a href="">view Project</a></button>
+            </div>
+            <div class="card">
+                <img src="https://vaultinum.com/wp-content/uploads/2025/06/Blog-image-30.webp" alt="portfolio-image">
+                <h2>3. Project Name</h2>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, voluptatum.</p>
+                <button><a href="">view Project</a></button>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <footer class="declaration-container">
+        <h1>Declaration</h1>
+        <div class="content-block">
+            <p>
+                I hereby declare that the information provided above is true and accurate to the best of my
+                knowledge.<br> I
+                understand that any false information may lead to disqualification or termination of my application.
+            </p>
+            <p>- K. Madhu</p>
+        </div>
+    </footer>
+</body>
+
+</html>
